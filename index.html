@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo - Podcast Discovery & Listening</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- ==================== SIDEBAR ==================== -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-broadcast" viewBox="0 0 16 16">
+  <path d="M3.05 3.05a7 7 0 0 0 0 9.9.5.5 0 0 1-.707.707 8 8 0 0 1 0-11.314.5.5 0 0 1 .707.707m2.122 2.122a4 4 0 0 0 0 5.656.5.5 0 1 1-.708.708 5 5 0 0 1 0-7.072.5.5 0 0 1 .708.708m5.656-.708a.5.5 0 0 1 .708 0 5 5 0 0 1 0 7.072.5.5 0 1 1-.708-.708 4 4 0 0 0 0-5.656.5.5 0 0 1 0-.708m2.122-2.12a.5.5 0 0 1 .707 0 8 8 0 0 1 0 11.313.5.5 0 0 1-.707-.707 7 7 0 0 0 0-9.9.5.5 0 0 1 0-.707zM10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/>
+</svg> </div>
+                <h2>Echo</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#home-page" class="nav-item active">
+                    <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house-door" viewBox="0 0 16 16">
+  <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4z"/>
+</svg></span> <span>Home</span>
+                </a>
+                <a href="#page-explore" class="nav-item">
+                    <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+</svg></span> <span>Explore</span>
+                </a>
+                <a href="#page-library" class="nav-item">
+                    <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-stickies" viewBox="0 0 16 16">
+  <path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1V1.5a.5.5 0 0 1 .5-.5H14a1 1 0 0 0-1-1z"/>
+  <path d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2zM3 3.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5V9h-4.5A1.5 1.5 0 0 0 9 10.5V15H3.5a.5.5 0 0 1-.5-.5zm7 11.293V10.5a.5.5 0 0 1 .5-.5h4.293z"/>
+</svg></span> <span>Library</span>
+                </a>
+                <a href="#page-setting" class="nav-item">
+                    <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gear" viewBox="0 0 16 16">
+  <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/>
+  <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"/>
+</svg></span> <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="main-content">
+
+            <!-- ==================== HOME PAGE ==================== -->
+            <div id="home-page" class="page active">
+                
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <span class="tag">Daily Mix</span>
+                        <h1>The Daily Tech</h1>
+                        <h3>Sarah Chen</h3>
+                        <p>Your daily dose of technology news, trends, and insights from Silicon Valley and beyond.</p>
+                        <div class="hero-buttons">
+                            <button class="listen-btn" onclick="playEpisode('The AI Revolution: What\'s Next?', 'The Daily Tech', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-play-fill" viewBox="0 0 16 16">
+  <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/>
+</svg> Listen Now
+                            </button>
+                            <button class="view-btn" onclick="showPodcastPage()">
+                                View Show
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Trending Now -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Trending Now</h2>
+                        <a href="#" onclick="navigateTo('page-explore')">See all</a>
+                    </div>
+                    <div class="trending-container">
+                        <div class="podcast-card" onclick="showPodcastPage()">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400" alt="The Daily Tech">
+                            <h3>The Daily Tech</h3>
+                            <p>Sarah Chen</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('The Disappearance of Flight 370', 'Mystery Files', 'https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400" alt="Mystery Files">
+                            <h3>Mystery Files</h3>
+                            <p>Detective Audio</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('Comedy Gold: Best of 2023', 'Laugh Track', 'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400" alt="Laugh Track">
+                            <h3>Laugh Track</h3>
+                            <p>Comedy Central</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('The James Webb Telescope', 'Science Unlocked', 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400')">
+                            <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400" alt="Science Unlocked">
+                            <h3>Science Unlocked</h3>
+                            <p>Dr. Maya Williams</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('Global Markets Update', 'Morning Briefing', 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400')">
+                            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400" alt="Morning Briefing">
+                            <h3>Morning Briefing</h3>
+                            <p>Global News</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('From Garage to $10B: Stripe', 'Startup Stories', 'https://images.unsplash.com/photo-1556761175-4b46a572b786?w=400')">
+                            <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=400" alt="Startup Stories">
+                            <h3>Startup Stories</h3>
+                            <p>Venture Voice</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Continue Listening -->
+                <section class="section">
+                    <h2 class="section-title">Continue Listening</h2>
+                    <div class="continue-listening-grid">
+                        <div class="continue-card" onclick="playEpisode('The AI Revolution: What\'s Next?', 'The Daily Tech', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400')">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop">
+                            <div class="continue-info">
+                                <h3 class="continue-title">The AI Revolution: What's Next?</h3>
+                                <p class="continue-author">The Daily Tech</p>
+                                <div class="continue-meta">
+                                    <span>2024-01-15</span>
+                                    <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clock" viewBox="0 0 16 16">
+  <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
+  <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
+</svg> 45:32</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="continue-card" onclick="playEpisode('Apple Vision Pro: First Impressions', 'The Daily Tech', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400')">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop">
+                            <div class="continue-info">
+                                <h3 class="continue-title">Apple Vision Pro: First Impressions</h3>
+                                <p class="continue-author">The Daily Tech</p>
+                                <div class="continue-meta">
+                                    <span>2024-01-12</span>
+                                    <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clock" viewBox="0 0 16 16">
+  <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
+  <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
+</svg> 38:15</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="continue-card" onclick="playEpisode('The Disappearance of Flight 370', 'Mystery Files', 'https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400&h=400&fit=crop">
+                            <div class="continue-info">
+                                <h3 class="continue-title">The Disappearance of Flight 370</h3>
+                                <p class="continue-author">Mystery Files</p>
+                                <div class="continue-meta">
+                                    <span>2024-01-14</span>
+                                    <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clock" viewBox="0 0 16 16">
+  <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
+  <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
+</svg> 52:48</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="continue-card" onclick="playEpisode('Comedy Gold: Best of 2023', 'Laugh Track', 'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400&h=400&fit=crop">
+                            <div class="continue-info">
+                                <h3 class="continue-title">Comedy Gold: Best of 2023</h3>
+                                <p class="continue-author">Laugh Track</p>
+                                <div class="continue-meta">
+                                    <span>2024-01-10</span>
+                                    <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clock" viewBox="0 0 16 16">
+  <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
+  <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
+</svg> 1:02:30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- New Releases -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>New Releases</h2>
+                        <a href="#" onclick="navigateTo('page-explore')">See all</a>
+                    </div>
+                    <div class="podcast-row">
+                        <div class="podcast-card" onclick="playEpisode('Comedy Gold: Best of 2023', 'Laugh Track', 'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=300" alt="Laugh Track">
+                            <h3>Laugh Track</h3>
+                            <p>Comedy Central</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('The James Webb Telescope', 'Science Unlocked', 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400')">
+                            <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=300" alt="Science Unlocked">
+                            <h3>Science Unlocked</h3>
+                            <p>Dr. Maya Williams</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('Global Markets Update', 'Morning Briefing', 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400')">
+                            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=300" alt="Morning Briefing">
+                            <h3>Morning Briefing</h3>
+                            <p>Global News Network</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('From Garage to $10B: Stripe', 'Startup Stories', 'https://images.unsplash.com/photo-1556761175-4b46a572b786?w=400')">
+                            <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=300" alt="Startup Stories">
+                            <h3>Startup Stories</h3>
+                            <p>Venture Voice</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('10-Minute Meditation', 'Mindful Moments', 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400')">
+                            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=300" alt="Mindful Moments">
+                            <h3>Mindful Moments</h3>
+                            <p>Emma Brown</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- ==================== EXPLORE PAGE ==================== -->
+            <div id="page-explore" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">Explore</h1>
+                    <div class="search-container">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" class="search-input" placeholder="Search podcasts, episodes, or hosts...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Browse Categories -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Browse Categories</h2>
+                    </div>
+                    <div class="categories-grid">
+                        <div class="category-card gradient-red" onclick="filterByCategory('True Crime')">
+                            <span class="category-icon">🔍</span>
+                            <h3 class="category-name">True Crime</h3>
+                        </div>
+                        <div class="category-card gradient-orange" onclick="filterByCategory('Comedy')">
+                            <span class="category-icon">😂</span>
+                            <h3 class="category-name">Comedy</h3>
+                        </div>
+                        <div class="category-card gradient-blue" onclick="filterByCategory('Technology')">
+                            <span class="category-icon">💻</span>
+                            <h3 class="category-name">Technology</h3>
+                        </div>
+                        <div class="category-card gradient-green" onclick="filterByCategory('News')">
+                            <span class="category-icon">📰</span>
+                            <h3 class="category-name">News</h3>
+                        </div>
+                        <div class="category-card gradient-purple" onclick="filterByCategory('Science')">
+                            <span class="category-icon">🔬</span>
+                            <h3 class="category-name">Science</h3>
+                        </div>
+                        <div class="category-card gradient-dark" onclick="filterByCategory('Business')">
+                            <span class="category-icon">💼</span>
+                            <h3 class="category-name">Business</h3>
+                        </div>
+                        <div class="category-card gradient-teal" onclick="filterByCategory('Health')">
+                            <span class="category-icon">🧘</span>
+                            <h3 class="category-name">Health</h3>
+                        </div>
+                        <div class="category-card gradient-indigo" onclick="filterByCategory('Society')">
+                            <span class="category-icon">🌍</span>
+                            <h3 class="category-name">Society</h3>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Top Charts -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Top Charts</h2>
+                    </div>
+                    <div class="top-charts">
+                        <div class="chart-item" onclick="showPodcastPage()">
+                            <span class="chart-rank">1</span>
+                            <img class="chart-cover" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop" alt="The Daily Tech">
+                            <div class="chart-info">
+                                <h3 class="chart-title">The Daily Tech</h3>
+                                <p class="chart-author">Sarah Chen</p>
+                            </div>
+                            <div class="chart-stats">
+                                <p>1.2M</p>
+                                <p>245 eps</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-item" onclick="playEpisode('The Disappearance of Flight 370', 'Mystery Files', 'https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400')">
+                            <span class="chart-rank">2</span>
+                            <img class="chart-cover" src="https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400&h=400&fit=crop" alt="Mystery Files">
+                            <div class="chart-info">
+                                <h3 class="chart-title">Mystery Files</h3>
+                                <p class="chart-author">Detective Audio</p>
+                            </div>
+                            <div class="chart-stats">
+                                <p>2.5M</p>
+                                <p>189 eps</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-item" onclick="playEpisode('Comedy Gold: Best of 2023', 'Laugh Track', 'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400')">
+                            <span class="chart-rank">3</span>
+                            <img class="chart-cover" src="https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400&h=400&fit=crop" alt="Laugh Track">
+                            <div class="chart-info">
+                                <h3 class="chart-title">Laugh Track</h3>
+                                <p class="chart-author">Comedy Central</p>
+                            </div>
+                            <div class="chart-stats">
+                                <p>890K</p>
+                                <p>312 eps</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-item" onclick="playEpisode('The James Webb Telescope', 'Science Unlocked', 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400')">
+                            <span class="chart-rank">4</span>
+                            <img class="chart-cover" src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400&h=400&fit=crop" alt="Science Unlocked">
+                            <div class="chart-info">
+                                <h3 class="chart-title">Science Unlocked</h3>
+                                <p class="chart-author">Dr. Maya Williams</p>
+                            </div>
+                            <div class="chart-stats">
+                                <p>750K</p>
+                                <p>156 eps</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-item" onclick="playEpisode('Global Markets Update', 'Morning Briefing', 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400')">
+                            <span class="chart-rank">5</span>
+                            <img class="chart-cover" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&h=400&fit=crop" alt="Morning Briefing">
+                            <div class="chart-info">
+                                <h3 class="chart-title">Morning Briefing</h3>
+                                <p class="chart-author">Global News Network</p>
+                            </div>
+                            <div class="chart-stats">
+                                <p>3.1M</p>
+                                <p>520 eps</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ==================== LIBRARY PAGE ==================== -->
+            <div id="page-library" class="page">
+                <div class="page-header">
+                    <h1 class="page-title">Your Library</h1>
+                    <div class="library-tabs">
+                        <button class="library-tab active" data-tab="subscribed" onclick="switchLibraryTab('library-subscribed')">
+                            Subscribed Shows
+                        </button>
+                        <button class="library-tab" data-tab="saved" onclick="switchLibraryTab('library-saved')">
+                            Saved Episodes
+                        </button>
+                        <button class="library-tab" data-tab="history" onclick="switchLibraryTab('library-history')">
+                            History
+                        </button>
+                    </div>
+                </div>
+
+                <div class="library-content">
+                    <!-- Subscribed Shows -->
+                    <div id="library-subscribed" class="podcasts-grid">
+                        <div class="podcast-card" onclick="showPodcastPage()">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop" alt="The Daily Tech">
+                            <h3 class="podcast-card-title">The Daily Tech</h3>
+                            <p class="podcast-card-author">Sarah Chen</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('The Disappearance of Flight 370', 'Mystery Files', 'https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400&h=400&fit=crop" alt="Mystery Files">
+                            <h3 class="podcast-card-title">Mystery Files</h3>
+                            <p class="podcast-card-author">Detective Audio</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('Comedy Gold: Best of 2023', 'Laugh Track', 'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400&h=400&fit=crop" alt="Laugh Track">
+                            <h3 class="podcast-card-title">Laugh Track</h3>
+                            <p class="podcast-card-author">Comedy Central</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('The James Webb Telescope', 'Science Unlocked', 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400')">
+                            <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400&h=400&fit=crop" alt="Science Unlocked">
+                            <h3 class="podcast-card-title">Science Unlocked</h3>
+                            <p class="podcast-card-author">Dr. Maya Williams</p>
+                        </div>
+                        <div class="podcast-card" onclick="playEpisode('Global Markets Update', 'Morning Briefing', 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400')">
+                            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&h=400&fit=crop" alt="Morning Briefing">
+                            <h3 class="podcast-card-title">Morning Briefing</h3>
+                            <p class="podcast-card-author">Global News Network</p>
+                        </div>
+                    </div>
+
+                    <!-- Saved Episodes -->
+                    <div id="library-saved" class="library-section">
+                        <div class="episode-card" onclick="playEpisode('AI Revolution in Healthcare', 'The Daily Tech', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400')">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop" class="episode-image">
+                            <div class="episode-info">
+                                <h3 class="episode-title">AI Revolution in Healthcare</h3>
+                                <p class="episode-podcast">The Daily Tech</p>
+                                <div class="episode-meta">
+                                    <span>May 15, 2024</span> • <span>42 min</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill" style="width:72%;"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="episode-card" onclick="playEpisode('The Mystery of Blackwood Manor', 'Mystery Files', 'https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400&h=400&fit=crop" class="episode-image">
+                            <div class="episode-info">
+                                <h3 class="episode-title">The Mystery of Blackwood Manor</h3>
+                                <p class="episode-podcast">Mystery Files</p>
+                                <div class="episode-meta">
+                                    <span>May 12, 2024</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dot" viewBox="0 0 16 16">
+  <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+</svg> <span>58 min</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill" style="width:48%;"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="episode-card" onclick="playEpisode('Stand-up Special with Mike Ross', 'Laugh Track', 'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400&h=400&fit=crop" class="episode-image">
+                            <div class="episode-info">
+                                <h3 class="episode-title">Stand-up Special with Mike Ross</h3>
+                                <p class="episode-podcast">Laugh Track</p>
+                                <div class="episode-meta">
+                                    <span>May 10, 2024</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dot" viewBox="0 0 16 16">
+  <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+</svg> <span>35 min</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill" style="width:90%;"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="episode-card" onclick="playEpisode('Space Exploration: Beyond Mars', 'Science Unlocked', 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400')">
+                            <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400&h=400&fit=crop" class="episode-image">
+                            <div class="episode-info">
+                                <h3 class="episode-title">Space Exploration: Beyond Mars</h3>
+                                <p class="episode-podcast">Science Unlocked</p>
+                                <div class="episode-meta">
+                                    <span>May 08, 2024</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dot" viewBox="0 0 16 16">
+  <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+</svg> <span>51 min</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill" style="width:30%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History -->
+                    <div id="library-history" class="library-section">
+                        <div class="history-card" onclick="playEpisode('Quantum Computing Explained', 'The Daily Tech', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400')">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop" class="history-image">
+                            <div class="history-info">
+                                <h3 class="history-title">Quantum Computing Explained</h3>
+                                <p class="history-podcast">The Daily Tech</p>
+                                <div class="history-meta"><span>May 05, 2024</span> • <span>38 min</span></div>
+                            </div>
+                            <button class="history-play"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-play-fill" viewBox="0 0 16 16">
+  <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/>
+</svg></button>
+                        </div>
+
+                        <div class="history-card" onclick="playEpisode('The Haunted Lighthouse', 'Mystery Files', 'https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1509475826633-fed577a2c71b?w=400&h=400&fit=crop" class="history-image">
+                            <div class="history-info">
+                                <h3 class="history-title">The Haunted Lighthouse</h3>
+                                <p class="history-podcast">Mystery Files</p>
+                                <div class="history-meta"><span>May 03, 2024</span> • <span>44 min</span></div>
+                            </div>
+                            <button class="history-play"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-play-fill" viewBox="0 0 16 16">
+  <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/>
+</svg></button>
+                        </div>
+
+                        <div class="history-card" onclick="playEpisode('Comedy Night Live', 'Laugh Track', 'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400')">
+                            <img src="https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=400&h=400&fit=crop" class="history-image">
+                            <div class="history-info">
+                                <h3 class="history-title">Comedy Night Live</h3>
+                                <p class="history-podcast">Laugh Track</p>
+                                <div class="history-meta"><span>May 01, 2024</span> • <span>32 min</span></div>
+                            </div>
+                            <button class="history-play"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-play-fill" viewBox="0 0 16 16">
+  <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/>
+</svg></button>
+                        </div>
+
+                        <div class="history-card" onclick="playEpisode('Life on the Moon', 'Science Unlocked', 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400')">
+                            <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=400&h=400&fit=crop" class="history-image">
+                            <div class="history-info">
+                                <h3 class="history-title">Life on the Moon</h3>
+                                <p class="history-podcast">Science Unlocked</p>
+                                <div class="history-meta"><span>April 28, 2024</span> • <span>50 min</span></div>
+                            </div>
+                            <button class="history-play"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-play-fill" viewBox="0 0 16 16">
+  <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/>
+</svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SETTINGS PAGE ==================== -->
+            <div id="page-setting" class="page">
+                <div class="settings-page">
+                    <div class="page-header">
+                        <h1>Settings</h1>
+                        <p>Customize your Echo experience</p>
+                    </div>
+
+                    <!-- Account -->
+                    <div class="settings-section">
+                        <h2>Account</h2>
+                        <div class="settings-card">
+                            <div class="settings-left">
+                                <div class="settings-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
+  <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+</svg></div>
+                                <div>
+                                    <h3>Profile</h3>
+                                    <p>Manage your account settings</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="settings-left">
+                                <div class="settings-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bell" viewBox="0 0 16 16">
+  <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6"/>
+</svg> </div>
+                                <div>
+                                    <h3>Notifications</h3>
+                                    <p>Control your notification preferences</p>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Playback -->
+                    <div class="settings-section">
+                        <h2>Playback</h2>
+                        <div class="settings-card">
+                            <div class="settings-left">
+                                <div class="settings-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-volume-up" viewBox="0 0 16 16">
+  <path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z"/>
+  <path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z"/>
+  <path d="M10.025 8a4.5 4.5 0 0 1-1.318 3.182L8 10.475A3.5 3.5 0 0 0 9.025 8c0-.966-.392-1.841-1.025-2.475l.707-.707A4.5 4.5 0 0 1 10.025 8M7 4a.5.5 0 0 0-.812-.39L3.825 5.5H1.5A.5.5 0 0 0 1 6v4a.5.5 0 0 0 .5.5h2.325l2.363 1.89A.5.5 0 0 0 7 12zM4.312 6.39 6 5.04v5.92L4.312 9.61A.5.5 0 0 0 4 9.5H2v-3h2a.5.5 0 0 0 .312-.11"/>
+</svg> </div>
+                                <div>
+                                    <h3>Audio Quality</h3>
+                                    <p>High quality streaming</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="settings-left">
+                                <div class="settings-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-moon" viewBox="0 0 16 16">
+  <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/>
+</svg> </div>
+                                <div>
+                                    <h3>Sleep Timer</h3>
+                                    <p>Auto-pause after set time</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy -->
+                    <div class="settings-section">
+                        <h2>Privacy & Support</h2>
+                        <div class="settings-card">
+                            <div class="settings-left">
+                                <div class="settings-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-shield" viewBox="0 0 16 16">
+  <path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/>
+</svg></div>
+                                <div>
+                                    <h3>Privacy</h3>
+                                    <p>Manage your data and privacy</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="settings-left">
+                                <div class="settings-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
+  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94"/>
+</svg></div>
+                                <div>
+                                    <h3>Help & Support</h3>
+                                    <p>Get help with Echo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Logout -->
+                    <button class="logout-btn">
+                        <span>↪</span>
+                        <span>Sign Out</span>
+                    </button>
+
+                    <p class="version">Echo v1.0.0 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dot" viewBox="0 0 16 16">
+  <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+</svg> Made with 💜</p>
+                </div>
+            </div>
+
+            <!-- ==================== PODCAST PAGE ==================== -->
+            <div id="podcast-page" class="page">
+                <button class="back-btn" onclick="goHome()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left-short" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M12 8a.5.5 0 0 1-.5.5H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5a.5.5 0 0 1 .5.5"/>
+</svg> Back to Home
+                </button>
+                <div class="podcast-header">
+                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500" class="podcast-image">
+                    <div class="podcast-info">
+                        <span class="category">Technology</span>
+                        <h1>The Daily Tech</h1>
+                        <h3>Sarah Chen</h3>
+                        <p>1.2M Subscribers <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dot" viewBox="0 0 16 16">
+  <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+</svg> 245 Episodes</p>
+                        <div class="podcast-buttons">
+                            <button class="listen-btn" onclick="playEpisode('The AI Revolution: What\'s Next?', 'The Daily Tech', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
+  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94"/>
+</svg> Latest Episode
+                            </button>
+                            <button class="subscribe-btn" onclick="alert('Subscribed to The Daily Tech!')">
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="episode-list">
+                    <div class="episode-card" onclick="playEpisode('The AI Revolution: What\'s Next?', 'The Daily Tech', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400')">
+                        <div class="episode-info">
+                            <h3 class="episode-title">1. The AI Revolution: What's Next?</h3>
+                            <p class="episode-podcast">The Daily Tech</p>
+                            <small class="episode-meta">2024-01-15 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dot" viewBox="0 0 16 16">
+  <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+</svg> 45:32</small>
+                        </div>
+                    </div>
+
+                    <div class="episode-card" onclick="playEpisode('Apple Vision Pro: First Impressions', 'The Daily Tech', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400')">
+                        <div class="episode-info">
+                            <h3 class="episode-title">2. Apple Vision Pro: First Impressions</h3>
+                            <p class="episode-podcast">The Daily Tech</p>
+                            <small class="episode-meta">2024-01-12 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dot" viewBox="0 0 16 16">
+  <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+</svg> 38:15</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- ==================== FLOATING AUDIO PLAYER ==================== -->
+        <div class="floating-player">
+            <div class="player-info-left">
+                <img id="player-cover" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=400&fit=crop" class="player-cover-img">
+                <div class="player-details">
+                    <div id="player-title" class="player-title-text">The AI Revolution: What's Next?</div>
+                    <div id="player-podcast" class="player-author-text">The Daily Tech</div>
+                </div>
+            </div>
+
+            <div class="player-center-controls">
+                <button class="player-icon-btn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-skip-backward-fill" viewBox="0 0 16 16">
+  <path d="M.5 3.5A.5.5 0 0 0 0 4v8a.5.5 0 0 0 1 0V8.753l6.267 3.636c.54.313 1.233-.066 1.233-.697v-2.94l6.267 3.636c.54.314 1.233-.065 1.233-.696V4.308c0-.63-.693-1.01-1.233-.696L8.5 7.248v-2.94c0-.63-.692-1.01-1.233-.696L1 7.248V4a.5.5 0 0 0-.5-.5"/>
+</svg></button>
+                <button class="player-play-btn" onclick="togglePlay()"><span id="player-play-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
+  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94"/>
+</svg></span></button>
+                <button class="player-icon-btn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-fast-forward-fill" viewBox="0 0 16 16">
+  <path d="M7.596 7.304a.802.802 0 0 1 0 1.392l-6.363 3.692C.713 12.69 0 12.345 0 11.692V4.308c0-.653.713-.998 1.233-.696z"/>
+  <path d="M15.596 7.304a.802.802 0 0 1 0 1.392l-6.363 3.692C8.713 12.69 8 12.345 8 11.692V4.308c0-.653.713-.998 1.233-.696z"/>
+</svg></button>
+            </div>
+
+            <div class="progress-bar" style="width: 200px; margin: 0 20px;">
+                <div id="floating-player-progress" class="progress-fill" style="width: 35%;"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
